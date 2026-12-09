@@ -256,8 +256,9 @@ static Napi::Value mqtt_publish(const Napi::CallbackInfo& info) {
     try {
         const auto& topic_alias = info[0].ToString().Utf8Value();
         const auto& data = info[1].ToString().Utf8Value();
+        const auto retain = info.Length() > 2 && info[2].ToBoolean().Value();
 
-        ctx->everest->external_mqtt_publish(topic_alias, data);
+        ctx->everest->external_mqtt_publish(topic_alias, data, retain);
     } catch (std::exception& e) {
         EVLOG_AND_RETHROW(env);
     }
